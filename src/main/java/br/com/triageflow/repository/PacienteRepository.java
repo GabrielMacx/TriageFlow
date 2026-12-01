@@ -10,9 +10,6 @@ import java.util.Optional;
 @Repository
 public interface PacienteRepository extends JpaRepository<Paciente, Long> {
 
-    // Busca um paciente específico pelo CPF
-    Optional<Paciente> findByCpf(String cpf);
-
     // Busca pacientes pelo nome (ou parte dele), ignorando maiúsculas/minúsculas
     List<Paciente> findByNomeContainingIgnoreCase(String nome);
 
