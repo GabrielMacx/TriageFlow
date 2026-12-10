@@ -53,10 +53,9 @@ public class TriagemService {
             triagem.setDataHora(LocalDateTime.now());
         }
 
-        if (triagem.getClassificacaoRisco() == null) {
-            ClassificacaoRisco risco = calcularClassificacaoRisco(triagem.getQueixaPrincipal());
-            triagem.setClassificacaoRisco(risco);
-        }
+        ClassificacaoRisco risco = calcularClassificacaoRisco(triagem.getQueixaPrincipal());
+
+        triagem.setClassificacaoRisco(risco);
 
         return triagemRepository.save(triagem);
     }
